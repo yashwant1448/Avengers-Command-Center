@@ -1,0 +1,84 @@
+erDiagram
+    CITIES ||--o{ SUPERHEROES : "home city"
+    CITIES ||--o{ VILLAINS : "last known location"
+    CITIES ||--o{ MISSIONS : "mission location"
+    SUPERHEROES ||--o{ HERO_POWERS : has
+    SUPERPOWERS ||--o{ HERO_POWERS : defines
+    TEAMS ||--o{ TEAM_MEMBERS : contains
+    SUPERHEROES ||--o{ TEAM_MEMBERS : joins
+    VILLAINS o|--o{ MISSIONS : threatens
+    MISSIONS ||--o{ MISSION_ASSIGNMENTS : includes
+    SUPERHEROES ||--o{ MISSION_ASSIGNMENTS : participates
+
+    CITIES {
+      int city_id PK
+      varchar city_name
+      varchar country
+      enum threat_level
+      bigint population
+    }
+    SUPERHEROES {
+      int hero_id PK
+      varchar hero_name
+      varchar alias
+      varchar real_identity UK
+      varchar origin
+      tinyint power_level
+      enum alignment
+      int city_id FK
+      varchar image_key
+      timestamp created_at
+    }
+    SUPERPOWERS {
+      int power_id PK
+      varchar power_name UK
+      varchar power_category
+      varchar description
+    }
+    HERO_POWERS {
+      int hero_id PK,FK
+      int power_id PK,FK
+      tinyint proficiency
+    }
+    VILLAINS {
+      int villain_id PK
+      varchar villain_name UK
+      varchar real_identity
+      enum threat_level
+      varchar known_objective
+      int last_known_city_id FK
+    }
+    TEAMS {
+      int team_id PK
+      varchar team_name UK
+      varchar description
+      varchar base_location
+      date formed_on
+    }
+    TEAM_MEMBERS {
+      int team_id PK,FK
+      int hero_id PK,FK
+      varchar role_name
+      date joined_on
+      boolean is_active
+    }
+    MISSIONS {
+      int mission_id PK
+      varchar mission_name
+      text objective
+      int city_id FK
+      int villain_id FK
+      date start_date
+      date end_date
+      enum status
+      enum priority
+    }
+    MISSION_ASSIGNMENTS {
+      int mission_id PK,FK
+      int hero_id PK,FK
+      varchar assigned_role
+      enum outcome
+      varchar injury_report
+      int reward_points
+      varchar notes
+    }
